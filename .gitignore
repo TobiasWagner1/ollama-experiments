@@ -1,6 +1,10 @@
-# persönliche Daten / Ergebnisse – nicht ins Repo
-gedaechtnis/gedaechtnis.json
-arztpraxis/ausgabe/
+# personal data / results - keep out of the repo
+memory/memory.json
+medical_letters/output/
+
+# old German file/folder names (before the switch to English)
+gedaechtnis/
+arztpraxis/
 
 # Python
 __pycache__/

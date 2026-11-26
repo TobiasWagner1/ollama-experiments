@@ -1,0 +1,20 @@
+[FICTIONAL EXAMPLE - not a real person]
+
+Cardiology Practice Dr. Sample, Sampletown
+
+Dear colleague,
+
+we are writing regarding your patient Max Testman, born 01/01/1960, who was seen at our practice on 12 November 2026.
+
+Diagnoses:
+- Arterial hypertension, inadequately controlled
+- Hypercholesterolemia
+
+Findings: Office blood pressure 162/95 mmHg, 24-hour average 151/92 mmHg. Echocardiography: mild left ventricular hypertrophy, normal systolic function.
+
+Treatment: Ramipril is increased from 5 mg to 10 mg once daily in the morning. Newly started: Atorvastatin 20 mg once daily in the evening. Please continue the existing Amlodipine 5 mg once daily in the morning unchanged.
+
+Recommendations: Low-salt diet, regular exercise. Laboratory check (potassium, creatinine, lipids) in 4 weeks with the GP. Cardiology follow-up in 6 months.
+
+Kind regards
+Dr. Erika Sample

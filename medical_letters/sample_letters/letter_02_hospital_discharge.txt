@@ -1,0 +1,23 @@
+[FICTIONAL EXAMPLE - not a real person]
+
+Example State Hospital, Department of Internal Medicine
+Discharge Letter
+
+Patient: Anna Example, born 15/03/1948
+Admission: 3 November 2026 to 10 November 2026
+
+Diagnoses at discharge:
+1. Community-acquired pneumonia, right lower lobe
+2. Type 2 diabetes mellitus, known
+3. Chronic kidney disease stage 3a
+
+Course: Admitted with fever and cough. Antibiotic therapy initially intravenous, switched to oral on 7 November. Clinical and laboratory improvement.
+
+Medication at discharge:
+- Amoxicillin/clavulanic acid 875/125 mg twice daily up to and including 13 November 2026, then stop
+- Metformin 500 mg twice daily (dose reduced from 1000 mg due to kidney function)
+- Pantoprazole 20 mg once daily in the morning, continue
+
+Recommendations: CRP and full blood count check with the GP in 1 week. In case of renewed fever above 38.5 °C or shortness of breath, seek medical attention immediately. Kidney function check in 4 weeks.
+
+Dr. Hans Template, Head of Department
