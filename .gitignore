@@ -1,0 +1,9 @@
+# persönliche Daten / Ergebnisse – nicht ins Repo
+gedaechtnis/gedaechtnis.json
+arztpraxis/ausgabe/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
