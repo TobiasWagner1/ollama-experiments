@@ -104,18 +104,21 @@ def extrahiere_neue_fakten(nachricht: str, bekannte: list[str]) -> list[str]:
         "properties": {"fakten": {"type": "array", "items": {"type": "string"}}},
         "required": ["fakten"],
     }
+    anfrage = {
+        "model": MODELL,
+        "messages": [{"role": "user", "content": anweisung}],
+        "format": schema,
+        "stream": False,
+        # "Nachdenken" (Reasoning) aus: für diese einfache Aufgabe unnötig und sehr langsam
+        "think": False,
+        "options": {"temperature": 0},  # kein Würfeln -> stabilere Ergebnisse
+    }
     try:
-        r = requests.post(
-            OLLAMA_URL,
-            json={
-                "model": MODELL,
-                "messages": [{"role": "user", "content": anweisung}],
-                "format": schema,
-                "stream": False,
-                "options": {"temperature": 0},  # kein Würfeln -> stabilere Ergebnisse
-            },
-            timeout=300,
-        )
+        r = requests.post(OLLAMA_URL, json=anfrage, timeout=300)
+        if r.status_code == 400:
+            # Manche Modelle kennen die "think"-Option nicht -> ohne nochmal versuchen
+            anfrage.pop("think")
+            r = requests.post(OLLAMA_URL, json=anfrage, timeout=300)
         r.raise_for_status()
         daten = json.loads(r.json()["message"]["content"])
         neue = [f.strip() for f in daten.get("fakten", []) if f.strip()]
@@ -176,7 +179,9 @@ def main() -> None:
             continue
         verlauf.append({"role": "assistant", "content": antwort})
 
+        print("  (prüfe, ob ich mir etwas merken soll …)", end="\r", flush=True)
         neue = extrahiere_neue_fakten(eingabe, fakten)
+        print(" " * 50, end="\r")  # Statuszeile wieder löschen
         if neue:
             fakten.extend(neue)
             speichere_fakten(fakten)

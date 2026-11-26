@@ -82,17 +82,19 @@ def nur_lokal_erlaubt(url: str) -> None:
 
 
 def werte_aus(brief: str) -> dict:
-    r = requests.post(
-        OLLAMA_URL,
-        json={
-            "model": MODELL,
-            "messages": [{"role": "user", "content": ANWEISUNG + brief}],
-            "format": SCHEMA,
-            "stream": False,
-            "options": {"temperature": 0},  # reproduzierbar: gleicher Brief -> gleiches Ergebnis
-        },
-        timeout=600,
-    )
+    anfrage = {
+        "model": MODELL,
+        "messages": [{"role": "user", "content": ANWEISUNG + brief}],
+        "format": SCHEMA,
+        "stream": False,
+        "think": False,  # kein langes "Nachdenken" – Extraktion braucht das nicht
+        "options": {"temperature": 0},  # reproduzierbar: gleicher Brief -> gleiches Ergebnis
+    }
+    r = requests.post(OLLAMA_URL, json=anfrage, timeout=600)
+    if r.status_code == 400:
+        # Manche Modelle kennen die "think"-Option nicht -> ohne nochmal versuchen
+        anfrage.pop("think")
+        r = requests.post(OLLAMA_URL, json=anfrage, timeout=600)
     r.raise_for_status()
     return json.loads(r.json()["message"]["content"])
 
