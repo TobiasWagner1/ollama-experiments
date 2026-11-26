@@ -48,6 +48,6 @@ python arztbriefe_auswerten.py
 
 ## Erkenntnisse
 
-_Hier trage ich ein, was mir beim Testen auffällt, z.B. welche Fehler das Modell macht, wie sich verschiedene Modellgrößen unterscheiden und wo der Plausibilitätscheck anschlägt._
+Running on my laptop (levovo thinkpad) the local AI is almost unbearably slow.
 
 - …
